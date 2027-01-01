@@ -1,0 +1,329 @@
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --lime: #c8ff35;
+    --lime-soft: #efffc7;
+    --ink: #111512;
+    --muted: #7a817c;
+    --surface: #f4f6f3;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--ink);
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    background:
+        radial-gradient(circle at 15% 15%, rgba(200, 255, 53, 0.14), transparent 28%),
+        linear-gradient(135deg, #edf0ec 0%, #fafbf9 100%);
+}
+
+.page {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+}
+
+.card {
+    position: relative;
+    width: min(520px, calc(100vw - 32px));
+    min-height: 330px;
+    overflow: hidden;
+    border: 1px solid rgba(17, 21, 18, 0.08);
+    border-radius: 28px;
+    background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(242, 245, 239, 0.98));
+    box-shadow:
+        0 24px 60px rgba(27, 38, 24, 0.16),
+        0 4px 14px rgba(27, 38, 24, 0.06);
+    padding: 28px 32px 24px;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    right: -132px;
+    top: -138px;
+    border: 34px solid rgba(200, 255, 53, 0.38);
+    border-radius: 50%;
+}
+
+.card::after {
+    content: "";
+    position: absolute;
+    right: 32px;
+    bottom: -38px;
+    width: 92px;
+    height: 92px;
+    border: 16px solid rgba(17, 21, 18, 0.04);
+    border-radius: 50%;
+}
+
+.card.denied {
+    border: 2px solid rgba(220, 67, 58, 0.42);
+    background: linear-gradient(145deg, #fffafa, #fff3f1);
+    box-shadow:
+        0 24px 60px rgba(172, 54, 46, 0.16),
+        0 4px 14px rgba(172, 54, 46, 0.08),
+        inset 5px 0 0 #dc433a;
+}
+
+.card.allowed {
+    border: 2px solid rgba(145, 188, 38, 0.38);
+    box-shadow:
+        0 24px 60px rgba(97, 128, 29, 0.16),
+        0 4px 14px rgba(97, 128, 29, 0.08),
+        inset 5px 0 0 var(--lime);
+}
+
+.denied::before {
+    border-color: rgba(220, 67, 58, 0.22);
+}
+
+.card-top,
+.brand,
+.status,
+.member,
+.card-footer,
+.member-id {
+    display: flex;
+    align-items: center;
+}
+
+.card-top {
+    position: relative;
+    z-index: 1;
+    justify-content: space-between;
+}
+
+.brand {
+    gap: 10px;
+}
+
+.brand-mark {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-content: center;
+    grid-auto-flow: column;
+    gap: 5px;
+    border-radius: 13px;
+    background: var(--ink);
+}
+
+.brand-mark span {
+    width: 6px;
+    height: 22px;
+    border: 2px solid var(--lime);
+    border-radius: 5px;
+    transform: skewY(-25deg);
+}
+
+.brand-mark span:last-child {
+    height: 15px;
+    align-self: end;
+}
+
+.brand-name,
+.brand-tagline,
+.eyebrow,
+.status,
+.detail-item span,
+.member-id span {
+    margin: 0;
+    text-transform: uppercase;
+}
+
+.brand-name {
+    font-size: 17px;
+    font-weight: 900;
+    letter-spacing: 0.14em;
+}
+
+.brand-tagline {
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+}
+
+.status {
+    gap: 7px;
+    border: 1px solid rgba(17, 21, 18, 0.08);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.78);
+    padding: 8px 12px;
+    color: #4c544f;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--lime);
+    box-shadow: 0 0 0 3px rgba(200, 255, 53, 0.22);
+}
+
+.denied .status-dot {
+    background: #ef6a60;
+    box-shadow: 0 0 0 3px rgba(239, 106, 96, 0.14);
+}
+
+.member {
+    position: relative;
+    z-index: 1;
+    gap: 16px;
+    margin: 38px 0 28px;
+}
+
+.avatar {
+    width: 64px;
+    height: 64px;
+    flex: 0 0 64px;
+    display: grid;
+    place-items: center;
+    border: 4px solid #fff;
+    border-radius: 50%;
+    color: var(--ink);
+    background: var(--lime);
+    box-shadow: 0 8px 18px rgba(123, 151, 57, 0.22);
+    font-size: 25px;
+    font-weight: 900;
+}
+
+.denied .avatar {
+    background: #e8eae6;
+}
+
+.eyebrow {
+    color: #8a918c;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+}
+
+.member h1 {
+    max-width: 360px;
+    margin: 4px 0 0;
+    overflow-wrap: anywhere;
+    font-size: clamp(25px, 6vw, 34px);
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+}
+
+.details {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    padding: 18px 0;
+    border-top: 1px solid rgba(17, 21, 18, 0.08);
+    border-bottom: 1px solid rgba(17, 21, 18, 0.08);
+}
+
+.detail-item {
+    min-width: 0;
+    padding: 0 10px;
+    border-right: 1px solid rgba(17, 21, 18, 0.08);
+}
+
+.detail-item:first-child {
+    padding-left: 0;
+}
+
+.detail-item:last-child {
+    border-right: 0;
+}
+
+.detail-item span,
+.member-id span {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+}
+
+.detail-item strong {
+    display: block;
+    overflow: hidden;
+    font-size: 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.card-footer {
+    position: relative;
+    z-index: 1;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 58px;
+    padding-top: 18px;
+}
+
+.card-footer p {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.access-ok {
+    color: #5d751b;
+}
+
+.access-warning {
+    color: #b44d45;
+}
+
+.member-id {
+    align-items: flex-end;
+    flex-direction: column;
+}
+
+.member-id span {
+    margin-bottom: 3px;
+}
+
+.member-id strong {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+}
+
+@media (max-width: 480px) {
+    .page {
+        padding: 16px;
+    }
+
+    .card {
+        min-height: 390px;
+        padding: 22px 20px 18px;
+        border-radius: 22px;
+    }
+
+    .member {
+        margin: 28px 0 22px;
+    }
+
+    .details {
+        grid-template-columns: repeat(2, 1fr);
+        row-gap: 18px;
+    }
+
+    .detail-item:nth-child(2) {
+        border-right: 0;
+    }
+
+    .detail-item:nth-child(3) {
+        padding-left: 0;
+    }
+}
