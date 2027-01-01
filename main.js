@@ -1,49 +1,83 @@
+
+// Step 1: Create Member Object
+
 const member = {
-  name: " ",
-  age: 0,
-  plan: "",
-  hasSubscription: false,
+    name: "",
+    age: 0,
+    plan: "",
+    hasSubscription: false
 };
 
-member.name = prompt("Enter your name") || "Member";
-member.age = Number(prompt("Enter your age")) || 0;
-member.plan = prompt("Enter your plan (سنوي / شهري / يومي)") || "";
-let answer = prompt("Do you have a subscription? (yes / no)") || "";
-member.hasSubscription = answer.trim().toLowerCase() === "yes";
-console.log(member);
+
+// Step 2: Get Member Information
+
+member.name = prompt("Enter your name");
+
+member.age = Number(prompt("Enter your age"));
+
+member.plan = prompt("Enter your plan (سنوي / شهري / يومي)");
+
+let answer = prompt("Do you have a subscription? (yes / no)");
+
+member.hasSubscription = answer === "yes";
+
+
+// Step 3: Check Gym Access using &&
 
 let access;
 
 if (member.age >= 18 && member.hasSubscription) {
-  access = "Allowed";
+    access = "Allowed";
 } else {
-  access = "Denied";
+    access = "Denied";
 }
+
+
+// Step 4: Determine Membership Type using ||
 
 let membershipType;
+
 if (member.plan === "شهري" || member.plan === "سنوي") {
-  membershipType = "regular member";
+    membershipType = "Regular Member";
 } else {
-  membershipType = "daily member";
+    membershipType = "Daily Visitor";
 }
+
+
+// Step 5: Calculate Plan Days using switch
+
 let planDays;
+
 switch (member.plan) {
-  case "سنوي":
-    planDays = 365;
-    break;
 
-  case "شهري":
-    planDays = 30;
-    break;
+    case "سنوي":
+        planDays = 365;
+        break;
 
-  case "يومي":
-    planDays = 1;
-    break;
+    case "شهري":
+        planDays = 30;
+        break;
 
-  default:
-    planDays = "خطه غير معروفه";
-    break;
+    case "يومي":
+        planDays = 1;
+        break;
+
+    default:
+        planDays = "خطة غير معروفة";
+        break;
 }
+
+
+// Step 6: Check Subscription using !
+
+let message = "";
+
+if (!member.hasSubscription) {
+    message = "You must renew your subscription!";
+}
+
+
+// Determine Card Class
 
 let cardClass;
 
@@ -53,73 +87,101 @@ if (access === "Allowed") {
     cardClass = "card denied";
 }
 
-let message = "Membership is active";
 
-if (!member.hasSubscription) {
-    message = "Renew your subscription";
-} else if (member.age < 18) {
-    message = "Guardian approval required";
-}
-
-const memberInitial = (member.name || "").trim().charAt(0).toUpperCase() || "M";
-const planLabel = member.plan || "Unknown";
+// Display Member Card using document.write
 
 document.write(`
-    <main class="page">
-        <section class="card ${access === "Allowed" ? "allowed" : "denied"}" aria-label="Gym membership card">
-            <div class="card-top">
-                <div class="brand">
-                    <div class="brand-mark" aria-hidden="true">
-                        <span></span>
-                        <span></span>
-                    </div>
-                    <div>
-                        <p class="brand-name">PULSE</p>
-                        <p class="brand-tagline">Fitness Club</p>
-                    </div>
-                </div>
-                <div class="status">
-                    <span class="status-dot"></span>
-                    ${access === "Allowed" ? "Active" : "Inactive"}
-                </div>
-            </div>
+    <div class="${cardClass}">
 
-            <div class="member">
-                <div class="avatar">${memberInitial}</div>
-                <div class="member-info">
-                    <p class="eyebrow">Gym Member</p>
-                    <h1>${member.name || "Member"}</h1>
-                </div>
-            </div>
+        <h1>Hello ${member.name}</h1>
 
-            <div class="details">
-                <div class="detail-item">
-                    <span>Age</span>
-                    <strong>${member.age || "-"}</strong>
-                </div>
-                <div class="detail-item">
-                    <span>Membership</span>
-                    <strong>${membershipType}</strong>
-                </div>
-                <div class="detail-item">
-                    <span>Plan</span>
-                    <strong>${planLabel}</strong>
-                </div>
-                <div class="detail-item">
-                    <span>Duration</span>
-                    <strong>${typeof planDays === "number" ? `${planDays} ${planDays === 1 ? "day" : "days"}` : planDays}</strong>
-                </div>
-            </div>
+        <h2>${access}</h2>
 
-            <div class="card-footer">
-                <p class="${access === "Allowed" ? "access-ok" : "access-warning"}">
-                    ${access === "Allowed" ? "Access granted" : message}
-                </p>
-                <div class="member-id">
-                    <span>MEMBER ID</span>
-                    <strong>#P-${String(member.age).padStart(2, "0")}284</strong>
-                </div>
-            </div>
-        </section>
-    </main>
+        <p>Age: ${member.age}</p>
+
+        <p>Membership: ${membershipType}</p>
+
+        <p>Plan Days: ${planDays}</p>
+
+        <hr>
+
+        <p class="message">${message}</p>
+
+    </div>
 `);
+
+
+
+
+// 1. AND (&&)
+// Expected result: false
+
+console.log(true && false);
+// Because one condition is false.
+
+
+// 2. OR (||)
+// Expected result: true
+
+console.log(true || false);
+// Because one condition is true.
+
+
+// 3. NOT (!)
+// Expected result: false
+
+console.log(!true);
+// Because ! reverses the boolean value.
+
+
+// 4. AND with comparison
+// Expected result: true
+
+console.log(20 >= 18 && "yes" === "yes");
+// Because both conditions are true.
+
+
+// 5. Switch with default
+
+let testPlan = "weekly";
+
+switch (testPlan) {
+
+    case "سنوي":
+        console.log("365 days");
+        break;
+
+    case "شهري":
+        console.log("30 days");
+        break;
+
+    case "يومي":
+        console.log("1 day");
+        break;
+
+    default:
+        console.log("Unknown plan");
+        break;
+}
+
+
+// 6. Switch without break
+
+let testNumber = 1;
+
+switch (testNumber) {
+
+    case 1:
+        console.log("One");
+
+    case 2:
+        console.log("Two");
+        break;
+
+    case 3:
+        console.log("Three");
+        break;
+
+    default:
+        console.log("Unknown number");
+}
