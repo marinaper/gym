@@ -91,23 +91,66 @@ if (access === "Allowed") {
 // Display Member Card using document.write
 
 document.write(`
-    <div class="${cardClass}">
+    <main class="page">
+        <section class="gym-card ${cardClass}" aria-label="Gym membership card">
+            <div class="card-glow"></div>
 
-        <h1>Hello ${member.name}</h1>
+            <header class="card-header">
+                <div class="brand">
+                    <div class="brand-icon" aria-hidden="true">
+                        <span></span>
+                        <span></span>
+                    </div>
+                    <div>
+                        <p class="brand-name">PULSE</p>
+                        <p class="brand-subtitle">FITNESS CLUB</p>
+                    </div>
+                </div>
 
-        <h2>${access}</h2>
+                <div class="status-badge">
+                    <span class="status-dot"></span>
+                    ${access === "Allowed" ? "ACTIVE" : "INACTIVE"}
+                </div>
+            </header>
 
-        <p>Age: ${member.age}</p>
+            <div class="member-row">
+                <div class="member-avatar">${member.name ? member.name.trim().charAt(0).toUpperCase() : "M"}</div>
+                <div>
+                    <p class="member-label">MEMBER</p>
+                    <h1>${member.name || "Member"}</h1>
+                </div>
+            </div>
 
-        <p>Membership: ${membershipType}</p>
+            <div class="member-details">
+                <div class="detail">
+                    <span>AGE</span>
+                    <strong>${member.age || "-"}</strong>
+                </div>
+                <div class="detail">
+                    <span>MEMBERSHIP</span>
+                    <strong>${membershipType}</strong>
+                </div>
+                <div class="detail">
+                    <span>PLAN</span>
+                    <strong>${member.plan || "Unknown"}</strong>
+                </div>
+                <div class="detail">
+                    <span>DURATION</span>
+                    <strong>${typeof planDays === "number" ? planDays + " days" : planDays}</strong>
+                </div>
+            </div>
 
-        <p>Plan Days: ${planDays}</p>
-
-        <hr>
-
-        <p class="message">${message}</p>
-
-    </div>
+            <footer class="card-footer">
+                <p class="access-message">
+                    ${access === "Allowed" ? "✓ Access Granted" : "✕ " + (message || "Access denied")}
+                </p>
+                <div class="member-id">
+                    <span>MEMBER ID</span>
+                    <strong>#P-${String(member.age).padStart(2, "0")}284</strong>
+                </div>
+            </footer>
+        </section>
+    </main>
 `);
 
 
